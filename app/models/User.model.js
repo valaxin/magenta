@@ -15,6 +15,10 @@ const userSchema = new Schema({
       unique: false,
       required: false,
     },
+    score: {
+      type: Number,
+      default: 0
+    }
   }
 )
 

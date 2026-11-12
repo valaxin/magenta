@@ -4,10 +4,7 @@ block content
   h1= title
   h2= subtitle
 
-  include templates/forms/login
+  include partials/login
 
-  if movies
-    include templates/movies
-
-  if users
-    include templates/users
+  if user
+    include partials/user
