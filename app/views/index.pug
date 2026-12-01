@@ -3,11 +3,22 @@ extends layout
 block content
   h1= title
   h2= subtitle
+  .banner
+    if (user)
+      img.user-image(src= user.image)
+      h3.user-name(data-id= user.id)= user.name
+  
+  include partials/login
 
-  include templates/forms/login
+  if (user)
+    a.start(href='/quiz') get questions
+    span.score= user.score
 
-  if movies
-    include templates/movies
-
-  if users
-    include templates/users
+  if (questions)
+    ul
+      each question in questions
+        li.question(data-attempted=0)
+          h3(data-solve= question.correct_answer)= question.question
+          each answer in question.answers
+            button.answer-button(value= answer)= answer
+        br

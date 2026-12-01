@@ -1,21 +1,15 @@
-import { Schema, model } from 'mongoose'
+import mongoose, { Schema } from 'mongoose'
 
-const userSchema = new Schema({
-    name: {
-      type: String,
-      unique: true,
-      required: true,
-    },
-    email: {
-      type: String,
-      required: false,
-    },
-    role: {
-      type: String,
-      unique: false,
-      required: false,
-    },
-  }
-)
+const UserSchema = new Schema({
+  name: String,
+  email: String,
+  emailVerified: Boolean,
+  image: String,
+  score: Number,
+  createdAt: Date,
+  updatedAt: Date,
+})
 
-export default model('User', userSchema)
+const User = mongoose.models.User || mongoose.model('User', UserSchema, 'user')
+
+export default User
