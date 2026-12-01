@@ -11,7 +11,6 @@ a simple little api that
 1. mongodb serves and preforms crud operations on a collection of user.
 2. using mysql prefrom crud operations on a table of movies.
 
-
 #### Running Locally
 
 ```bash
@@ -56,4 +55,10 @@ docker exec magenta-mongo mongoexport \
 
 docker cp magenta-mongo:/tmp/export.json ./mongo-export.json
 
+```
+
+### connect with `mongo-connect` desktop application
+
+```txt
+mongodb://{username}:{password}@localhost:27017/?authSource={authSource}
 ```
